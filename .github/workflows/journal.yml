@@ -1,0 +1,50 @@
+# Imports new Mailchimp newsletters into the Journal (raisedbyvolcanoes.com/journal).
+# Runs every day, and on demand from the Actions tab ("Run workflow").
+# Also rebuilds the Journal pages whenever a post file is added or edited.
+name: Journal
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "content/journal/**"
+      - "scripts/journal/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: journal
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install
+        working-directory: scripts/journal
+        run: npm install --no-audit --no-fund
+
+      - name: Import new campaigns and build the Journal
+        run: node scripts/journal/build.mjs --import
+
+      - name: Commit changes
+        run: |
+          if [ -n "$(git status --porcelain journal content/journal sitemap.xml)" ]; then
+            git config user.name "Journal bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add journal content/journal sitemap.xml
+            git commit -m "Journal: import new newsletter"
+            git push
+          else
+            echo "Nothing new."
+          fi

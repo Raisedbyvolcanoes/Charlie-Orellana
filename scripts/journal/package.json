@@ -1,0 +1,13 @@
+{
+  "name": "rbv-journal",
+  "private": true,
+  "type": "module",
+  "description": "Builds the Journal pages on raisedbyvolcanoes.com from journal/posts and the Mailchimp campaign archive.",
+  "scripts": {
+    "build": "node build.mjs",
+    "import": "node build.mjs --import"
+  },
+  "dependencies": {
+    "node-html-parser": "^6.1.13"
+  }
+}

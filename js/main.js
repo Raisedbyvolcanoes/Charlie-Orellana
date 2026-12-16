@@ -539,13 +539,13 @@ function buildSubscribeCard({ closable, headingId }) {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>` : ""}
     <div class="subscribe-photo">
-      <img src="about.jpg" alt="Charlie Orellana with his camera" width="1440" height="1800" />
+      <img src="/about.jpg" alt="Charlie Orellana with his camera" width="1440" height="1800" />
     </div>
     <svg class="subscribe-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <path d="M5,0 C2,25 10,40 40,55 C70,68 85,80 93,100 L100,100 L100,0 Z" fill="#000" />
     </svg>
     <div class="subscribe-content">
-      <img class="subscribe-logo" src="Raised%20By%20Volcanoes%20logo_white%20-%20Copy.png" alt="Raised by Volcanoes" width="1530" height="510" />
+      <img class="subscribe-logo" src="/Raised%20By%20Volcanoes%20logo_white%20-%20Copy.png" alt="Raised by Volcanoes" width="1530" height="510" />
       <h2 class="subscribe-heading" id="${headingId}">Stay Connected</h2>
       <p class="subscribe-sub">New films, photography and fine art prints, straight to your inbox.</p>
       <form class="subscribe-form" action="${MC_ACTION}" method="post" target="${headingId}-frame">
@@ -608,10 +608,10 @@ function buildPrintsCard({ headingId }) {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <a class="subscribe-photo" href="${SHOP_URL}" aria-label="Explore The Print Collection">
-      <img src="print-ancestry-framed.jpg" alt="Ancestry, framed fine art print by Charlie Orellana" width="1400" height="1811" />
+      <img src="/print-ancestry-framed.jpg" alt="Ancestry, framed fine art print by Charlie Orellana" width="1400" height="1811" />
     </a>
     <div class="subscribe-content">
-      <img class="subscribe-logo" src="Raised%20By%20Volcanoes%20logo_white%20-%20Copy.png" alt="Raised by Volcanoes" width="1530" height="510" />
+      <img class="subscribe-logo" src="/Raised%20By%20Volcanoes%20logo_white%20-%20Copy.png" alt="Raised by Volcanoes" width="1530" height="510" />
       <span class="prints-label">Now available</span>
       <h2 class="subscribe-heading" id="${headingId}">The Print Collection</h2>
       <p class="prints-collection">&ldquo;Raised by Volcanoes&rdquo;</p>
