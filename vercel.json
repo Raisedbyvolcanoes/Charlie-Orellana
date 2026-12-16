@@ -1,4 +1,11 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/journal/the-print-collection-is-open",
+      "destination": "/journal/welcome-to-raised-by-volcanoes",
+      "permanent": true
+    }
+  ]
 }
