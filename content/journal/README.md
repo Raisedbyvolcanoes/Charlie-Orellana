@@ -27,3 +27,9 @@ Add its subject line to `skip` in `config.json`, for example:
 
 Each post is a file in `posts/`. Edit the text there, or add `"hidden": true` to take it
 off the site. The pages rebuild on their own after you save the change on GitHub.
+
+## Replacing a site post with its newsletter
+
+If a newsletter has the same subject line as a post that is already on the site
+(for example "The Print Collection is open"), the newsletter replaces that post at the
+same address, so the Journal shows exactly what your subscribers received.

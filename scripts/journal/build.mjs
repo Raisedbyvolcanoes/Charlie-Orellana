@@ -252,7 +252,13 @@ async function importCampaigns() {
     if (!textOf(body)) continue;
 
     let slug = slugify(item.title);
-    if (slugs.has(slug)) slug = `${slug}-${date}`;
+    // A newsletter with the same title as a post written on the site replaces
+    // that post (same address), so the Journal shows the newsletter itself.
+    const manual = existing.find((p) => p.slug === slug && p.source?.type !== "mailchimp");
+    if (manual) {
+      fs.rmSync(path.join(POSTS_DIR, manual.__file));
+      console.log(`Replaced the site post "${manual.title}" with the newsletter.`);
+    } else if (slugs.has(slug)) slug = `${slug}-${date}`;
     slugs.add(slug);
 
     const coverImg = parse(body).querySelector("img");
@@ -280,7 +286,7 @@ function readAllPostFiles() {
     ? fs
         .readdirSync(POSTS_DIR)
         .filter((f) => f.endsWith(".json"))
-        .map((f) => JSON.parse(fs.readFileSync(path.join(POSTS_DIR, f), "utf8")))
+        .map((f) => ({ ...JSON.parse(fs.readFileSync(path.join(POSTS_DIR, f), "utf8")), __file: f }))
     : [];
 }
 
