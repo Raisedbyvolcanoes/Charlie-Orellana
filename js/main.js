@@ -737,7 +737,7 @@ document.querySelectorAll(".contact-form").forEach((form) => {
 // ---------------------------------------------------
 
 const protectedImageSelector =
-  ".gallery-item img, .photo-grid-item img, .photo-lightbox-img";
+  ".gallery-item img, .photo-grid-item img, .mosaic-tile img, .photo-lightbox-img";
 
 document.addEventListener("contextmenu", (e) => {
   if (e.target.closest(protectedImageSelector)) {
@@ -811,4 +811,138 @@ if (teaserLoops.length && "IntersectionObserver" in window) {
     v.muted = true;
     loopObserver.observe(v);
   });
+}
+
+// ---------------------------------------------------
+// Homepage photography: slowly drifting mosaic
+// (pauses on hover, drag/swipe to move, click to enlarge)
+// ---------------------------------------------------
+
+const mosaic = document.querySelector(".mosaic");
+
+if (mosaic) {
+  const track = mosaic.querySelector(".mosaic-track");
+  const set = track.querySelector(".mosaic-set");
+  const originals = Array.from(set.querySelectorAll(".mosaic-tile img"));
+
+  // Second copy of the set so the loop is seamless
+  const clone = set.cloneNode(true);
+  clone.setAttribute("aria-hidden", "true");
+  clone.querySelectorAll(".mosaic-tile").forEach((b) => b.setAttribute("tabindex", "-1"));
+  track.appendChild(clone);
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPEED = 26; // px per second
+  let setWidth = set.offsetWidth;
+  let offset = 0;
+  let velocity = 0;
+  let hovering = false;
+  let inView = false;
+  let dragging = false;
+  let dragStartX = 0;
+  let dragStartOffset = 0;
+  let lastMoveX = 0;
+  let lastMoveT = 0;
+  let dragDistance = 0;
+  let last = performance.now();
+
+  const render = () => {
+    if (setWidth > 0) offset = ((offset % setWidth) + setWidth) % setWidth;
+    track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+  };
+
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!dragging && inView) {
+      if (Math.abs(velocity) > 2) {
+        offset += velocity * dt;
+        velocity *= Math.pow(0.04, dt); // ease out after a flick
+      } else if (!hovering && !reduceMotion) {
+        offset += SPEED * dt;
+      }
+      render();
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  new IntersectionObserver(([entry]) => (inView = entry.isIntersecting)).observe(mosaic);
+  window.addEventListener("resize", () => {
+    setWidth = set.offsetWidth;
+    render();
+  });
+  window.addEventListener("load", () => (setWidth = set.offsetWidth));
+
+  mosaic.addEventListener("mouseenter", () => (hovering = true));
+  mosaic.addEventListener("mouseleave", () => (hovering = false));
+
+  mosaic.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    dragging = true;
+    velocity = 0;
+    dragDistance = 0;
+    dragStartX = lastMoveX = e.clientX;
+    dragStartOffset = offset;
+    lastMoveT = performance.now();
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - dragStartX;
+    dragDistance = Math.max(dragDistance, Math.abs(dx));
+    if (dragDistance > 6) mosaic.classList.add("is-dragging");
+    offset = dragStartOffset - dx;
+    const now = performance.now();
+    const dtm = (now - lastMoveT) / 1000;
+    if (dtm > 0) velocity = -(e.clientX - lastMoveX) / dtm;
+    lastMoveX = e.clientX;
+    lastMoveT = now;
+    render();
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    mosaic.classList.remove("is-dragging");
+    if (performance.now() - lastMoveT > 80) velocity = 0;
+    velocity = Math.max(-2500, Math.min(2500, velocity));
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  // Lightbox
+  const box = document.getElementById("photo-lightbox");
+  const boxImg = document.getElementById("photo-lightbox-img");
+  if (box && boxImg) {
+    let current = 0;
+    const show = (i) => {
+      current = (i + originals.length) % originals.length;
+      boxImg.src = originals[current].currentSrc || originals[current].src;
+      boxImg.alt = originals[current].alt;
+    };
+    const close = () => {
+      box.classList.remove("is-open");
+      document.body.style.overflow = "";
+    };
+    track.addEventListener("click", (e) => {
+      const tile = e.target.closest(".mosaic-tile");
+      if (!tile || dragDistance > 6) return;
+      show(Number(tile.dataset.index));
+      box.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    });
+    box.querySelector(".photo-lightbox-close").addEventListener("click", close);
+    box.querySelector(".photo-lightbox-prev").addEventListener("click", () => show(current - 1));
+    box.querySelector(".photo-lightbox-next").addEventListener("click", () => show(current + 1));
+    box.addEventListener("click", (e) => {
+      if (e.target === box) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!box.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") show(current + 1);
+      if (e.key === "ArrowLeft") show(current - 1);
+    });
+  }
 }

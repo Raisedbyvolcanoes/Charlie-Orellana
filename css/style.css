@@ -2840,3 +2840,130 @@ html.subscribe-lock {
 #contact .contact-submit {
   padding: 0.8rem 2.1rem;
 }
+
+/* ---------------------------------------------------
+   Homepage photography — slowly drifting mosaic
+--------------------------------------------------- */
+
+.mosaic-section {
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  padding-bottom: 0;
+  margin-bottom: clamp(5rem, 11vw, 9rem);
+}
+
+.mosaic-head {
+  max-width: 1240px;
+  margin: 0 auto 1.6rem;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.mosaic-head .prints-label {
+  margin: 0;
+}
+
+.mosaic-more {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.mosaic-more:hover {
+  color: var(--fg);
+}
+
+.mosaic {
+  --h: min(64vh, 600px);
+  --g: 0.75rem;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mosaic.is-dragging {
+  cursor: grabbing;
+}
+
+.mosaic-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.mosaic-set {
+  display: flex;
+  gap: var(--g);
+  padding-right: var(--g);
+  height: var(--h);
+}
+
+.mosaic-col {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+  height: 100%;
+}
+
+.mosaic-col--tall {
+  width: calc(var(--h) * 0.8);
+}
+
+.mosaic-col--wide {
+  width: calc(var(--h) * 1.5);
+}
+
+.mosaic-col--pair {
+  width: calc((var(--h) - var(--g)) / 2 * 1.5);
+}
+
+.mosaic-tile {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: #111;
+  cursor: inherit;
+}
+
+.mosaic-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.1);
+  pointer-events: none;
+  -webkit-user-drag: none;
+  transition: transform 0.9s ease, filter 0.5s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mosaic-tile:hover img {
+    transform: scale(1.03);
+    filter: none;
+  }
+}
+
+.mosaic-tile:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: -1px;
+}
+
+@media (max-width: 760px) {
+  .mosaic {
+    --h: min(52vh, 380px);
+    --g: 0.5rem;
+  }
+}

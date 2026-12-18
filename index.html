@@ -241,26 +241,60 @@
   </div>
 </section>
 
-<section class="section gallery reveal">
-  <div class="gallery-scroll">
-    <div class="gallery-track">
-      <div class="gallery-item"><img src="1.jpg" alt="Raised by Volcanoes — cinematic photography by Charlie Orellana" width="1800" height="1200" loading="lazy" /></div>
-      <div class="gallery-item"><img src="2.jpg" alt="Guatemala landscape and culture photography by Charlie Orellana" width="1800" height="1200" loading="lazy" /></div>
-      <div class="gallery-item"><img src="3-homepage.jpg" alt="Raised by Volcanoes — visual storytelling rooted in nature and culture" width="1200" height="1800" loading="lazy" /></div>
-      <div class="gallery-item"><img src="4-homepage.jpg" alt="Cinematic photography by Charlie Orellana, Raised by Volcanoes" width="1800" height="1200" loading="lazy" /></div>
-      <div class="gallery-item"><img src="5-homepage.jpg" alt="Raised by Volcanoes — culture and landscape photography" width="1440" height="1800" loading="lazy" /></div>
-      <div class="gallery-item"><img src="6-homepage.jpg" alt="Charlie Orellana photography — nature, culture and identity" width="1440" height="1800" loading="lazy" /></div>
-      <div class="gallery-item"><img src="7-homepage.jpg" alt="Raised by Volcanoes film studio — cinematic visual storytelling" width="1440" height="1800" loading="lazy" /></div>
-      <div class="gallery-item"><img src="9.jpg" alt="Guatemala culture and nature photography by Charlie Orellana" width="960" height="1200" loading="lazy" /></div>
-      <div class="gallery-item"><img src="10.jpg" alt="Raised by Volcanoes — cinematic photography" width="1800" height="1200" loading="lazy" /></div>
-      <div class="gallery-item"><img src="10-homepage.jpg" alt="Charlie Orellana — visual storytelling photography" width="1800" height="1200" loading="lazy" /></div>
-      <div class="gallery-item"><img src="11-homepage.jpg" alt="Raised by Volcanoes — culture, nature and identity photography" width="1800" height="1200" loading="lazy" /></div>
+<section class="section mosaic-section reveal" aria-label="Photography">
+  <div class="mosaic-head">
+    <span class="prints-label">Photography</span>
+    <a href="/portfolio#photography" class="mosaic-more">See more</a>
+  </div>
+  <div class="mosaic">
+    <div class="mosaic-track">
+      <div class="mosaic-set">
+        <div class="mosaic-col mosaic-col--wide">
+          <button class="mosaic-tile" type="button" data-index="0" aria-label="View photo"><img src="1.jpg" alt="Raised by Volcanoes — cinematic photography by Charlie Orellana" width="1800" height="1200" loading="lazy" draggable="false" /></button>
+        </div>
+        <div class="mosaic-col mosaic-col--tall">
+          <button class="mosaic-tile" type="button" data-index="1" aria-label="View photo"><img src="6-homepage.jpg" alt="Charlie Orellana photography — nature, culture and identity" width="1440" height="1800" loading="lazy" draggable="false" /></button>
+        </div>
+        <div class="mosaic-col mosaic-col--pair">
+          <button class="mosaic-tile" type="button" data-index="2" aria-label="View photo"><img src="2.jpg" alt="Guatemala landscape and culture photography by Charlie Orellana" width="1800" height="1200" loading="lazy" draggable="false" /></button>
+          <button class="mosaic-tile" type="button" data-index="3" aria-label="View photo"><img src="10-homepage.jpg" alt="Charlie Orellana — visual storytelling photography" width="1800" height="1200" loading="lazy" draggable="false" /></button>
+        </div>
+        <div class="mosaic-col mosaic-col--tall">
+          <button class="mosaic-tile" type="button" data-index="4" aria-label="View photo"><img src="9.jpg" alt="Guatemala culture and nature photography by Charlie Orellana" width="960" height="1200" loading="lazy" draggable="false" /></button>
+        </div>
+        <div class="mosaic-col mosaic-col--wide">
+          <button class="mosaic-tile" type="button" data-index="5" aria-label="View photo"><img src="10.jpg" alt="Raised by Volcanoes — cinematic photography" width="1800" height="1200" loading="lazy" draggable="false" /></button>
+        </div>
+        <div class="mosaic-col mosaic-col--tall">
+          <button class="mosaic-tile" type="button" data-index="6" aria-label="View photo"><img src="5-homepage.jpg" alt="Raised by Volcanoes — culture and landscape photography" width="1440" height="1800" loading="lazy" draggable="false" /></button>
+        </div>
+        <div class="mosaic-col mosaic-col--pair">
+          <button class="mosaic-tile" type="button" data-index="7" aria-label="View photo"><img src="4-homepage.jpg" alt="Cinematic photography by Charlie Orellana, Raised by Volcanoes" width="1800" height="1200" loading="lazy" draggable="false" /></button>
+          <button class="mosaic-tile" type="button" data-index="8" aria-label="View photo"><img src="11-homepage.jpg" alt="Raised by Volcanoes — culture, nature and identity photography" width="1800" height="1200" loading="lazy" draggable="false" /></button>
+        </div>
+        <div class="mosaic-col mosaic-col--tall">
+          <button class="mosaic-tile" type="button" data-index="9" aria-label="View photo"><img src="3-homepage.jpg" alt="Raised by Volcanoes — visual storytelling rooted in nature and culture" width="1200" height="1800" loading="lazy" draggable="false" /></button>
+        </div>
+        <div class="mosaic-col mosaic-col--tall">
+          <button class="mosaic-tile" type="button" data-index="10" aria-label="View photo"><img src="7-homepage.jpg" alt="Raised by Volcanoes film studio — cinematic visual storytelling" width="1440" height="1800" loading="lazy" draggable="false" /></button>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="gallery-progress">
-    <span class="gallery-progress-bar"></span>
-  </div>
 </section>
+
+<div class="photo-lightbox" id="photo-lightbox">
+  <button class="photo-lightbox-close" aria-label="Close photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="photo-lightbox-prev" aria-label="Previous photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="photo-lightbox-next" aria-label="Next photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <img class="photo-lightbox-img" id="photo-lightbox-img" src="" alt="" />
+</div>
 
 <section class="section newsletter reveal">
   <div class="newsletter-inner">
