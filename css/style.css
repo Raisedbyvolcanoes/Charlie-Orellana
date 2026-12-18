@@ -2795,3 +2795,48 @@ html.subscribe-lock {
   text-transform: uppercase;
   color: var(--fg-faint);
 }
+
+/* Homepage contact block — a more compact version
+   (the standalone /contact page is unaffected) */
+
+#contact.contact {
+  max-width: 1020px;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  margin-bottom: clamp(4rem, 8vw, 6.5rem);
+}
+
+#contact .contact-form-wrap h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  margin-bottom: 0.9rem;
+}
+
+#contact .contact-intro {
+  font-size: 0.95rem;
+  margin-bottom: 1.9rem;
+}
+
+#contact .contact-form {
+  gap: 1.3rem;
+}
+
+#contact .form-row {
+  gap: 0.4rem;
+}
+
+#contact .contact-form input,
+#contact .contact-form select,
+#contact .contact-form textarea {
+  font-size: 0.95rem;
+  padding: 0.45rem 0;
+}
+
+#contact .contact-form textarea {
+  min-height: 80px;
+}
+
+#contact .contact-submit {
+  padding: 0.8rem 2.1rem;
+}
