@@ -2967,3 +2967,8 @@ html.subscribe-lock {
     --g: 0.5rem;
   }
 }
+
+/* Homepage contact photo stays fixed in its box (no sticky follow on scroll) */
+#contact .contact-image {
+  position: static;
+}
