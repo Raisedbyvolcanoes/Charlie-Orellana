@@ -338,7 +338,7 @@ a {
   margin: clamp(2rem, 5vw, 4rem) auto 0;
   text-align: center;
   border-top: 1px solid var(--hairline);
-  padding-top: clamp(7rem, 15vw, 12rem);
+  padding-top: clamp(4.5rem, 10vw, 8rem);
   padding-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
