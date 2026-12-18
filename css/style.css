@@ -5,6 +5,7 @@
 :root {
   --bg: #0a0a0a;
   --bg-alt: #101010;
+  --bg-stone: #16130f; /* warm volcanic charcoal for the about + contact blocks */
   --fg: #f6f4ef;
   --fg-muted: rgba(246, 244, 239, 0.62);
   --fg-faint: rgba(246, 244, 239, 0.32);
@@ -248,13 +249,9 @@ a {
 }
 
 .section-alt {
-  background: var(--fg);
+  background: var(--bg-stone);
+  border: 1px solid rgba(246, 244, 239, 0.06);
   padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
-}
-
-.section-alt .about-text h2,
-.section-alt .about-text p {
-  color: var(--bg);
 }
 
 /* Intro / welcome */
@@ -1490,53 +1487,6 @@ a {
   color: #e07a6c;
 }
 
-.section-alt .contact-form-wrap h1,
-.section-alt .contact-form-wrap h2,
-.section-alt .contact-intro,
-.section-alt .contact-form label {
-  color: var(--bg);
-}
-
-.section-alt .contact-form input,
-.section-alt .contact-form textarea {
-  color: var(--bg);
-  border-bottom-color: rgba(10, 10, 10, 0.25);
-}
-
-.section-alt .contact-form select {
-  color: rgba(10, 10, 10, 0.55);
-  border-bottom-color: rgba(10, 10, 10, 0.25);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='1.5'><path d='M6 9l6 6 6-6'/></svg>");
-}
-
-.section-alt .contact-form select:valid {
-  color: var(--bg);
-}
-
-.section-alt .contact-form select option {
-  background: var(--fg);
-  color: var(--bg);
-  font-family: var(--sans);
-  letter-spacing: 0.02em;
-  padding: 0.5rem;
-}
-
-.section-alt .contact-form input:focus,
-.section-alt .contact-form select:focus,
-.section-alt .contact-form textarea:focus {
-  border-bottom-color: var(--bg);
-}
-
-.section-alt .contact-submit {
-  border-color: var(--bg);
-  color: var(--bg);
-}
-
-.section-alt .contact-submit:hover {
-  background: var(--bg);
-  color: var(--fg);
-}
-
 /* ---------------------------------------------------
    Contact page (standalone) — isolated from the
    homepage's embedded contact section above, so nothing
@@ -2681,4 +2631,112 @@ html.subscribe-lock {
   margin-top: 1.2rem;
   font-size: 1rem;
   color: var(--fg-muted);
+}
+
+/* ---------------------------------------------------
+   Selected Work — 2×2 grid (replaces the four stacked
+   autoplaying embeds). Click opens the full film in the
+   lightbox; an optional muted teaser loop
+   (.video-tile-loop) plays while the card is on screen.
+--------------------------------------------------- */
+
+.work-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card-media {
+  width: 100%;
+}
+
+.video-tile-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.video-tile-loop.is-playing {
+  opacity: 1;
+}
+
+.work-card-media .video-tile-play {
+  opacity: 0;
+}
+
+.work-card-media:hover .video-tile-play,
+.work-card-media:focus-visible .video-tile-play {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .work-card-media .video-tile-play {
+    opacity: 1;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.work-card-text {
+  padding-top: 1.6rem;
+}
+
+.work-card-text h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.work-card-index {
+  font-style: italic;
+  font-size: 0.75em;
+  color: var(--fg-faint);
+}
+
+.work-card-text p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--fg-muted);
+  max-width: 46ch;
+}
+
+.work-card-credit {
+  margin-top: 0.6rem;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-faint) !important;
+}
+
+.work-card-text .video-feature-cta {
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 760px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-tile-loop {
+    display: none;
+  }
 }

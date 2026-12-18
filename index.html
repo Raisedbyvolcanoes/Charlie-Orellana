@@ -29,7 +29,8 @@
 <link rel="icon" type="image/png" href="Raised By Volcanoes logo_white - Copy.png" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/png" href="Raised By Volcanoes logo_white - Copy.png" />
 <link rel="apple-touch-icon" href="Raised By Volcanoes logo_white - Copy.png" />
-<link rel="preconnect" href="https://www.youtube.com" />
+<link rel="preconnect" href="https://i.ytimg.com" />
+<link rel="preconnect" href="https://i.vimeocdn.com" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -75,9 +76,9 @@
   <ul class="nav-links">
     <li><a href="/" class="is-active">Home</a></li>
     <li><a href="/portfolio">Portfolio</a></li>
-    <li><a href="/contact">Contact</a></li>
     <li><a href="https://www.raisedbyvolcanoes.shop">Prints</a></li>
     <li><a href="/journal">Journal</a></li>
+    <li><a href="/contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -153,144 +154,59 @@
   <p>Film across four disciplines.</p>
 </section>
 
-<section class="section video-feature reveal">
-  <div class="video-feature-heading">
-    <span class="video-feature-index">01</span>
-    <h3>Music Videos</h3>
-  </div>
-  <p>Creative direction, cinematography and post-production for artists.</p>
-  <div class="video-feature-media">
-    <iframe
-      id="music-yt-player"
-      src="https://www.youtube-nocookie.com/embed/ICYXnHwa0-Q?autoplay=1&mute=1&loop=1&playlist=ICYXnHwa0-Q&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&playsinline=1&enablejsapi=1"
-      title="Music videos reel"
-      frameborder="0"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-    <button
-      class="sound-toggle"
-      data-target="music-yt-player"
-      data-type="youtube"
-      data-muted="true"
-      aria-label="Unmute video"
-    >
-      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4z"/><line x1="16.5" y1="9.5" x2="21.5" y2="14.5"/><line x1="21.5" y1="9.5" x2="16.5" y2="14.5"/></svg>
-      <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+<section class="section work-grid reveal" aria-label="Selected work">
+  <article class="work-card">
+    <button class="video-tile work-card-media" type="button" data-type="youtube" data-id="ICYXnHwa0-Q" data-title="PEIA | Palms Open | Official Music Video" aria-label="Play PEIA | Palms Open | Official Music Video">
+      <img class="video-tile-thumb" src="https://i.ytimg.com/vi/ICYXnHwa0-Q/maxresdefault.jpg" alt="PEIA | Palms Open | Official Music Video — Raised by Volcanoes" loading="lazy" />
+      <!-- Teaser loop: add <video class="video-tile-loop" muted loop playsinline preload="none" poster="loops/music.jpg"><source src="loops/music.webm" type="video/webm" /><source src="loops/music.mp4" type="video/mp4" /></video> -->
+      <span class="video-tile-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
-    <button class="video-feature-expand" type="button" data-type="youtube" data-id="ICYXnHwa0-Q" aria-label="Expand video">
-      <span class="video-feature-expand-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
-      </span>
+    <div class="work-card-text">
+      <h3><span class="work-card-index">01</span>Music Videos</h3>
+      <p>Creative direction, cinematography and post-production for artists.</p>
+      <p class="work-card-credit">Featured: PEIA &middot; Palms Open</p>
+      <a href="/portfolio#music" class="video-feature-cta">See music videos</a>
+    </div>
+  </article>
+  <article class="work-card">
+    <button class="video-tile work-card-media" type="button" data-type="vimeo" data-id="1120692684" data-title="Seeds of Freedom | Ibiza | Mini Documentary" aria-label="Play Seeds of Freedom | Ibiza | Mini Documentary">
+      <img class="video-tile-thumb" src="https://i.vimeocdn.com/video/2061551034-30e27d70cd23a194459118807360d0bfd3d4444de57d9fc242a0942e230acc0d-d_1280" alt="Seeds of Freedom | Ibiza | Mini Documentary — Raised by Volcanoes" loading="lazy" />
+      <!-- Teaser loop: add <video class="video-tile-loop" muted loop playsinline preload="none" poster="loops/documentary.jpg"><source src="loops/documentary.webm" type="video/webm" /><source src="loops/documentary.mp4" type="video/mp4" /></video> -->
+      <span class="video-tile-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
-  </div>
-  <p class="video-feature-credit">Featured: PEIA &middot; Palms Open</p>
-  <a href="/portfolio#music" class="video-feature-cta">See music videos</a>
-</section>
-
-<section class="section video-feature reveal">
-  <div class="video-feature-heading">
-    <span class="video-feature-index">02</span>
-    <h3>Documentaries</h3>
-  </div>
-  <p>Direction and cinematography for documentaries on Indigenous culture, nature and conservation.</p>
-  <div class="video-feature-media">
-    <iframe
-      id="documentary-vimeo-player"
-      src="https://player.vimeo.com/video/1120692684?autoplay=1&loop=1&muted=1&controls=1&title=0&byline=0&portrait=0"
-      title="Documentary reel"
-      frameborder="0"
-      allow="autoplay; fullscreen; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-    <button
-      class="sound-toggle"
-      data-target="documentary-vimeo-player"
-      data-type="vimeo"
-      data-muted="true"
-      aria-label="Unmute video"
-    >
-      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4z"/><line x1="16.5" y1="9.5" x2="21.5" y2="14.5"/><line x1="21.5" y1="9.5" x2="16.5" y2="14.5"/></svg>
-      <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+    <div class="work-card-text">
+      <h3><span class="work-card-index">02</span>Documentaries</h3>
+      <p>Direction and cinematography for documentaries on Indigenous culture, nature and conservation.</p>
+      <p class="work-card-credit">Featured: Seeds of Freedom &middot; Ibiza</p>
+      <a href="/portfolio#docs" class="video-feature-cta">See documentaries</a>
+    </div>
+  </article>
+  <article class="work-card">
+    <button class="video-tile work-card-media" type="button" data-type="youtube" data-id="iWtG-Y1jUaE" data-title="Healing Festival 2025 | Official After Movie" aria-label="Play Healing Festival 2025 | Official After Movie">
+      <img class="video-tile-thumb" src="https://i.ytimg.com/vi/iWtG-Y1jUaE/maxresdefault.jpg" alt="Healing Festival 2025 | Official After Movie — Raised by Volcanoes" loading="lazy" />
+      <!-- Teaser loop: add <video class="video-tile-loop" muted loop playsinline preload="none" poster="loops/festival.jpg"><source src="loops/festival.webm" type="video/webm" /><source src="loops/festival.mp4" type="video/mp4" /></video> -->
+      <span class="video-tile-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
-    <button class="video-feature-expand" type="button" data-type="vimeo" data-id="1120692684" aria-label="Expand video">
-      <span class="video-feature-expand-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
-      </span>
+    <div class="work-card-text">
+      <h3><span class="work-card-index">03</span>Festival Films</h3>
+      <p>Official after movies, from on-site filming to final edit, for festivals and gatherings.</p>
+      <p class="work-card-credit">Featured: Healing Festival 2025</p>
+      <a href="/portfolio#festivals" class="video-feature-cta">See festival films</a>
+    </div>
+  </article>
+  <article class="work-card">
+    <button class="video-tile work-card-media" type="button" data-type="vimeo" data-id="935308610" data-title="Las Cárcavas | Uruguay | Promo Video" aria-label="Play Las Cárcavas | Uruguay | Promo Video">
+      <img class="video-tile-thumb" src="https://i.vimeocdn.com/video/1834419992-4fab38bee6380cf66d52d25d8e61299b95416ebab15f74ea53bd092dea123cfb-d_1280" alt="Las Cárcavas | Uruguay | Promo Video — Raised by Volcanoes" loading="lazy" />
+      <!-- Teaser loop: add <video class="video-tile-loop" muted loop playsinline preload="none" poster="loops/brand.jpg"><source src="loops/brand.webm" type="video/webm" /><source src="loops/brand.mp4" type="video/mp4" /></video> -->
+      <span class="video-tile-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
-  </div>
-  <p class="video-feature-credit">Featured: Seeds of Freedom &middot; Ibiza</p>
-  <a href="/portfolio#docs" class="video-feature-cta">See documentaries</a>
-</section>
-
-<section class="section video-feature reveal">
-  <div class="video-feature-heading">
-    <span class="video-feature-index">03</span>
-    <h3>Festival Films</h3>
-  </div>
-  <p>Official after movies, from on-site filming to final edit, for festivals and gatherings.</p>
-  <div class="video-feature-media">
-    <iframe
-      id="festival-yt-player"
-      src="https://www.youtube-nocookie.com/embed/iWtG-Y1jUaE?autoplay=1&mute=1&loop=1&playlist=iWtG-Y1jUaE&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&playsinline=1&enablejsapi=1"
-      title="Festival after movies reel"
-      frameborder="0"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-    <button
-      class="sound-toggle"
-      data-target="festival-yt-player"
-      data-type="youtube"
-      data-muted="true"
-      aria-label="Unmute video"
-    >
-      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4z"/><line x1="16.5" y1="9.5" x2="21.5" y2="14.5"/><line x1="21.5" y1="9.5" x2="16.5" y2="14.5"/></svg>
-      <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
-    </button>
-    <button class="video-feature-expand" type="button" data-type="youtube" data-id="iWtG-Y1jUaE" aria-label="Expand video">
-      <span class="video-feature-expand-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
-      </span>
-    </button>
-  </div>
-  <p class="video-feature-credit">Featured: Healing Festival 2025</p>
-  <a href="/portfolio#festivals" class="video-feature-cta">See festival films</a>
-</section>
-
-<section class="section video-feature reveal">
-  <div class="video-feature-heading">
-    <span class="video-feature-index">04</span>
-    <h3>Brand &amp; Destination Films</h3>
-  </div>
-  <p>Creative direction and production for hotels, retreats and independent brands.</p>
-  <div class="video-feature-media">
-    <iframe
-      id="commercial-vimeo-player"
-      src="https://player.vimeo.com/video/935308610?autoplay=1&loop=1&muted=1&controls=1&title=0&byline=0&portrait=0"
-      title="Commercial and brand promo reel"
-      frameborder="0"
-      allow="autoplay; fullscreen; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-    <button
-      class="sound-toggle"
-      data-target="commercial-vimeo-player"
-      data-type="vimeo"
-      data-muted="true"
-      aria-label="Unmute video"
-    >
-      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4z"/><line x1="16.5" y1="9.5" x2="21.5" y2="14.5"/><line x1="21.5" y1="9.5" x2="16.5" y2="14.5"/></svg>
-      <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
-    </button>
-    <button class="video-feature-expand" type="button" data-type="vimeo" data-id="935308610" aria-label="Expand video">
-      <span class="video-feature-expand-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
-      </span>
-    </button>
-  </div>
-  <p class="video-feature-credit">Featured: Las C&aacute;rcavas &middot; Uruguay</p>
-  <a href="/portfolio#brand" class="video-feature-cta">See brand films</a>
+    <div class="work-card-text">
+      <h3><span class="work-card-index">04</span>Brand &amp; Destination Films</h3>
+      <p>Creative direction and production for hotels, retreats and independent brands.</p>
+      <p class="work-card-credit">Featured: Las C&aacute;rcavas &middot; Uruguay</p>
+      <a href="/portfolio#brand" class="video-feature-cta">See brand films</a>
+    </div>
+  </article>
 </section>
 
 <div class="video-lightbox" id="video-lightbox">
@@ -348,7 +264,7 @@
 <section class="section newsletter reveal">
   <div class="newsletter-inner">
     <h2>Stay Connected</h2>
-    <p class="newsletter-intro">Occasional updates on new films, photography tips and upcoming creative projects, Fine art Prints. No spam, unsubscribe anytime.</p>
+    <p class="newsletter-intro">Occasional updates on new films, photography tips and upcoming creative projects and fine art prints. No spam, unsubscribe anytime.</p>
 
     <form
       action="https://raisedbyvolcanoes.us4.list-manage.com/subscribe/post?u=b26f34a80b093fe6d3d959c5a&amp;id=67153aa003&amp;f_id=0040a7e2f0"
@@ -456,8 +372,6 @@
   </ul>
 </footer>
 
-<script src="https://www.youtube.com/iframe_api"></script>
-<script src="https://player.vimeo.com/api/player.js"></script>
 <script src="js/main.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

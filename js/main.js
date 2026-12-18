@@ -784,3 +784,31 @@ filterButtons.forEach((btn) => {
     }, 150);
   }
 })();
+
+// ---------------------------------------------------
+// Selected Work: play muted teaser loops only while on screen
+// ---------------------------------------------------
+
+const teaserLoops = document.querySelectorAll(".video-tile-loop");
+
+if (teaserLoops.length && "IntersectionObserver" in window) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const loopObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting && !reduceMotion) {
+          target.preload = "auto";
+          const playing = target.play();
+          if (playing) playing.then(() => target.classList.add("is-playing")).catch(() => {});
+        } else {
+          target.pause();
+        }
+      });
+    },
+    { threshold: 0.35 }
+  );
+  teaserLoops.forEach((v) => {
+    v.muted = true;
+    loopObserver.observe(v);
+  });
+}
