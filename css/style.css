@@ -1642,9 +1642,6 @@ a {
     text-align: center;
   }
 
-  .closing-note p {
-    margin-bottom: 1.8rem;
-  }
 
   .video-feature-expand {
     display: block;
@@ -2738,5 +2735,52 @@ html.subscribe-lock {
 @media (prefers-reduced-motion: reduce) {
   .video-tile-loop {
     display: none;
+  }
+}
+
+/* Closing strip — one slim row under Selected Work */
+
+.closing-note {
+  max-width: 1240px;
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.closing-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 1.6rem 0;
+  text-align: left;
+}
+
+.closing-strip p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+.closing-strip-cta {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.closing-strip .video-feature-cta {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .closing-strip,
+  .closing-strip-cta {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
   }
 }
