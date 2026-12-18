@@ -852,7 +852,7 @@ if (mosaic) {
   };
 
   const tick = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (!dragging && inView) {
       if (Math.abs(velocity) > 2) {
