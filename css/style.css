@@ -2788,3 +2788,10 @@ html.subscribe-lock {
     gap: 1rem;
   }
 }
+
+.closing-strip .closing-strip-note {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
