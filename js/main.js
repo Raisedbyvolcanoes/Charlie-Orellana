@@ -557,7 +557,7 @@ function buildSubscribeCard({ closable, headingId }) {
         <button type="submit" class="subscribe-submit">Subscribe</button>
         <p class="subscribe-note">No spam. Unsubscribe anytime.</p>
       </form>
-      <p class="subscribe-success" role="status">Thank you, you're on the list.</p>
+      <p class="subscribe-success" role="status">Almost there. Please check your inbox to confirm your subscription.</p>
       <iframe name="${headingId}-frame" class="newsletter-frame" title="Newsletter signup response"></iframe>
     </div>`;
 
